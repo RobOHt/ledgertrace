@@ -241,89 +241,106 @@ export const BlackBoxStepper: React.FC<BlackBoxStepperProps> = ({
             </div>
           ) : (
             <div className="patch-list">
-              {result.findings.map((finding) => {
-                const patch = finding.suggested_patch;
-                const impactLabel =
-                  finding.impact_usd_cents !== 0
-                    ? `${finding.impact_usd_cents > 0 ? '+' : ''}${formatUsd(finding.impact_usd_cents)}`
-                    : finding.category === 'WRITE_CONTAMINATION'
-                    ? 'Source Guard'
-                    : 'Formula / Copy';
+              {(() => {
+                const seenPatchIds = new Set<string>();
+                return result.findings.map((finding) => {
+                  const patch = finding.suggested_patch;
+                  const isDuplicatePatch = Boolean(patch && seenPatchIds.has(patch.id));
+                  if (patch) seenPatchIds.add(patch.id);
+                  const impactLabel =
+                    finding.impact_usd_cents !== 0
+                      ? `${finding.impact_usd_cents > 0 ? '+' : ''}${formatUsd(finding.impact_usd_cents)}`
+                      : finding.category === 'WRITE_CONTAMINATION'
+                      ? 'Source Guard'
+                      : 'Formula / Copy';
 
-                return (
-                  <div
-                    key={finding.id}
-                    className="patch-card"
-                    data-testid={`finding-card-${finding.id}`}
-                  >
-                    <div className="patch-card-top">
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                          <span className="badge badge-alert mono" style={{ fontSize: 10 }}>
-                            {finding.category}
-                          </span>
-                          <span className="badge badge-neutral mono" style={{ fontSize: 10 }}>
-                            {finding.record_id}
-                          </span>
-                          <span style={{ fontSize: 11, color: 'var(--ink-tertiary)' }}>
-                            {finding.source_system}
-                          </span>
+                  return (
+                    <div
+                      key={finding.id}
+                      className="patch-card"
+                      data-testid={`finding-card-${finding.id}`}
+                    >
+                      <div className="patch-card-top">
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                            <span className="badge badge-alert mono" style={{ fontSize: 10 }}>
+                              {finding.category}
+                            </span>
+                            <span className="badge badge-neutral mono" style={{ fontSize: 10 }}>
+                              {finding.record_id}
+                            </span>
+                            <span style={{ fontSize: 11, color: 'var(--ink-tertiary)' }}>
+                              {finding.source_system}
+                            </span>
+                          </div>
+                          <div className="patch-title">{finding.title}</div>
                         </div>
-                        <div className="patch-title">{finding.title}</div>
+                        <span
+                          className={`badge mono ${
+                            finding.impact_usd_cents !== 0 ? 'badge-alert' : 'badge-warn'
+                          }`}
+                        >
+                          {impactLabel}
+                        </span>
                       </div>
-                      <span
-                        className={`badge mono ${
-                          finding.impact_usd_cents !== 0 ? 'badge-alert' : 'badge-warn'
-                        }`}
-                      >
-                        {impactLabel}
-                      </span>
+
+                      <p className="patch-detail">{finding.detail}</p>
+
+                      {patch && !isDuplicatePatch ? (
+                        <>
+                          <div className="diff-box">
+                            <div className="diff-line diff-before">
+                              <span style={{ fontWeight: 700 }}>−</span>
+                              <span>{patch.diff_before}</span>
+                            </div>
+                            <div className="diff-line diff-after">
+                              <span style={{ fontWeight: 700 }}>+</span>
+                              <span>{patch.diff_after}</span>
+                            </div>
+                          </div>
+
+                          <div className="patch-footer">
+                            <span className="patch-rationale">{patch.rationale}</span>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              data-testid={`approve-patch-${patch.id}`}
+                              onClick={() => onApprovePatch(patch)}
+                            >
+                              <Check size={13} />
+                              Approve Staged Patch
+                            </button>
+                          </div>
+                        </>
+                      ) : patch && isDuplicatePatch ? (
+                        <div
+                          style={{
+                            fontSize: 11.5,
+                            color: 'var(--ink-secondary)',
+                            background: 'var(--bg-subtle)',
+                            padding: '7px 10px',
+                            borderRadius: 'var(--radius-sm)',
+                          }}
+                        >
+                          Resolved together when staged patch <code className="mono">{patch.id}</code> above is approved.
+                        </div>
+                      ) : (
+                        <div
+                          style={{
+                            fontSize: 11.5,
+                            color: 'var(--ink-secondary)',
+                            background: 'var(--bg-subtle)',
+                            padding: '7px 10px',
+                            borderRadius: 'var(--radius-sm)',
+                          }}
+                        >
+                          Direct GL overrides are prohibited. Approve the upstream subledger staged patch(es) above so GL tie-out resolves naturally to $0.00.
+                        </div>
+                      )}
                     </div>
-
-                    <p className="patch-detail">{finding.detail}</p>
-
-                    {patch ? (
-                      <>
-                        <div className="diff-box">
-                          <div className="diff-line diff-before">
-                            <span style={{ fontWeight: 700 }}>−</span>
-                            <span>{patch.diff_before}</span>
-                          </div>
-                          <div className="diff-line diff-after">
-                            <span style={{ fontWeight: 700 }}>+</span>
-                            <span>{patch.diff_after}</span>
-                          </div>
-                        </div>
-
-                        <div className="patch-footer">
-                          <span className="patch-rationale">{patch.rationale}</span>
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            data-testid={`approve-patch-${patch.id}`}
-                            onClick={() => onApprovePatch(patch)}
-                          >
-                            <Check size={13} />
-                            Approve Staged Patch
-                          </button>
-                        </div>
-                      </>
-                    ) : (
-                      <div
-                        style={{
-                          fontSize: 11.5,
-                          color: 'var(--ink-secondary)',
-                          background: 'var(--bg-subtle)',
-                          padding: '7px 10px',
-                          borderRadius: 'var(--radius-sm)',
-                        }}
-                      >
-                        Direct GL overrides are prohibited. Approve the upstream subledger staged patch(es) above so GL tie-out resolves naturally to $0.00.
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                  );
+                });
+              })()}
             </div>
           )}
         </div>
