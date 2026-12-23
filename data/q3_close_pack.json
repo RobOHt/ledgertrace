@@ -1,0 +1,325 @@
+{
+  "pack_id": "wk-q3-revenue-trace",
+  "title": "Q3 Revenue Trace (Number Lineage & C14 Cascade)",
+  "subtitle": "Reproduces Q3 management accounts ($4,812,400 -> $4,732,400), live C14 = C13/C12 gross margin recalculation (71.20% -> 70.71%), and downstream citation sync.",
+  "target_period": "2026-Q3",
+  "period_start": "2026-07-01",
+  "period_end": "2026-09-30",
+  "invoices": [
+    {
+      "id": "INV-3341",
+      "customer": "Harlow Logistics",
+      "contract_id": "CTR-101",
+      "invoice_date": "2026-09-30",
+      "service_start": "2026-10-02",
+      "service_end": "2026-10-31",
+      "currency": "USD",
+      "amount_cents": 8000000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": 8000000,
+      "pdf_parsed_lines_cents": [
+        8000000
+      ],
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks",
+      "notes": "Invoiced 30 Sep for October platform & logistics rollout"
+    },
+    {
+      "id": "INV-3352",
+      "customer": "Brightwell Analytics",
+      "contract_id": "CTR-102",
+      "invoice_date": "2026-09-18",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 4150000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": 4150000,
+      "pdf_parsed_lines_cents": [
+        3500000,
+        650000
+      ],
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3310",
+      "customer": "Halden & Co",
+      "contract_id": "CTR-103",
+      "invoice_date": "2026-07-14",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 1820000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3314",
+      "customer": "Meridian Capital Partners",
+      "contract_id": "CTR-104",
+      "invoice_date": "2026-07-22",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 78500000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3319",
+      "customer": "Alderbrook Manufacturing",
+      "contract_id": "CTR-105",
+      "invoice_date": "2026-07-31",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 64200000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3324",
+      "customer": "Kestrel Freight Systems",
+      "contract_id": "CTR-106",
+      "invoice_date": "2026-08-08",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 59800000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3328",
+      "customer": "Caledon Health Group",
+      "contract_id": "CTR-107",
+      "invoice_date": "2026-08-19",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 71400000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3333",
+      "customer": "St. Clair Industrial",
+      "contract_id": "CTR-108",
+      "invoice_date": "2026-08-29",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 61200000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3337",
+      "customer": "Vanguard Maritime",
+      "contract_id": "CTR-109",
+      "invoice_date": "2026-09-05",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 52600000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3340",
+      "customer": "Bayside Infrastructure",
+      "contract_id": "CTR-110",
+      "invoice_date": "2026-09-12",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 44800000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    },
+    {
+      "id": "INV-3345",
+      "customer": "Redwood Treasury Ops",
+      "contract_id": "CTR-111",
+      "invoice_date": "2026-09-21",
+      "service_start": "2026-07-01",
+      "service_end": "2026-09-30",
+      "currency": "USD",
+      "amount_cents": 34770000,
+      "draft_fx_micro": null,
+      "pdf_header_cents": null,
+      "pdf_parsed_lines_cents": null,
+      "booked_period": "2026-Q3",
+      "source_system": "QuickBooks"
+    }
+  ],
+  "settlements": [
+    {
+      "id": "WIRE-102",
+      "invoice_id": "INV-3352",
+      "settled_date": "2026-09-18",
+      "amount_usd_cents": 4150000,
+      "bank_ref": "RBC-ACH-8802"
+    },
+    {
+      "id": "WIRE-103",
+      "invoice_id": "INV-3310",
+      "settled_date": "2026-07-14",
+      "amount_usd_cents": 1820000,
+      "bank_ref": "RBC-ACH-8803"
+    },
+    {
+      "id": "WIRE-104",
+      "invoice_id": "INV-3314",
+      "settled_date": "2026-07-22",
+      "amount_usd_cents": 78500000,
+      "bank_ref": "RBC-ACH-8804"
+    },
+    {
+      "id": "WIRE-105",
+      "invoice_id": "INV-3319",
+      "settled_date": "2026-07-31",
+      "amount_usd_cents": 64200000,
+      "bank_ref": "RBC-ACH-8805"
+    },
+    {
+      "id": "WIRE-106",
+      "invoice_id": "INV-3324",
+      "settled_date": "2026-08-08",
+      "amount_usd_cents": 59800000,
+      "bank_ref": "RBC-ACH-8806"
+    },
+    {
+      "id": "WIRE-107",
+      "invoice_id": "INV-3328",
+      "settled_date": "2026-08-19",
+      "amount_usd_cents": 71400000,
+      "bank_ref": "RBC-ACH-8807"
+    },
+    {
+      "id": "WIRE-108",
+      "invoice_id": "INV-3333",
+      "settled_date": "2026-08-29",
+      "amount_usd_cents": 61200000,
+      "bank_ref": "RBC-ACH-8808"
+    },
+    {
+      "id": "WIRE-109",
+      "invoice_id": "INV-3337",
+      "settled_date": "2026-09-05",
+      "amount_usd_cents": 52600000,
+      "bank_ref": "RBC-ACH-8809"
+    },
+    {
+      "id": "WIRE-110",
+      "invoice_id": "INV-3340",
+      "settled_date": "2026-09-12",
+      "amount_usd_cents": 44800000,
+      "bank_ref": "RBC-ACH-8810"
+    },
+    {
+      "id": "WIRE-111",
+      "invoice_id": "INV-3345",
+      "settled_date": "2026-09-21",
+      "amount_usd_cents": 34770000,
+      "bank_ref": "RBC-ACH-8811"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "CTR-101",
+      "customer": "Harlow Logistics",
+      "version": 1,
+      "status": "active",
+      "effective_date": "2026-10-02",
+      "quarterly_value_cents": 8000000,
+      "source_system": "HubSpot",
+      "file_label": "Harlow_MSA_2026Q4.pdf"
+    },
+    {
+      "id": "CTR-102",
+      "customer": "Brightwell Analytics",
+      "version": 1,
+      "status": "active",
+      "effective_date": "2026-07-01",
+      "quarterly_value_cents": 4150000,
+      "source_system": "HubSpot",
+      "file_label": "Brightwell_Renewal_2026.pdf"
+    },
+    {
+      "id": "CTR-103",
+      "customer": "Halden & Co",
+      "version": 1,
+      "status": "active",
+      "effective_date": "2026-07-01",
+      "quarterly_value_cents": 1820000,
+      "source_system": "HubSpot",
+      "file_label": "Halden_OrderForm_v1.pdf"
+    }
+  ],
+  "fx_table": [
+    {
+      "currency": "CAD",
+      "as_of_date": "2026-09-30",
+      "rate_micro": 730000,
+      "source": "Bank of Canada Daily Closing"
+    },
+    {
+      "currency": "EUR",
+      "as_of_date": "2026-09-30",
+      "rate_micro": 1110000,
+      "source": "ECB Reference Rate"
+    },
+    {
+      "currency": "GBP",
+      "as_of_date": "2026-09-30",
+      "rate_micro": 1320000,
+      "source": "Bank of England Closing"
+    }
+  ],
+  "gl_control": {
+    "account_code": "GL-4000",
+    "account_name": "Recognised SaaS & Platform Revenue",
+    "period": "2026-Q3",
+    "control_revenue_usd_cents": 473240000,
+    "cogs_usd_cents": 138597120,
+    "q2_revenue_usd_cents": 407965500,
+    "opening_cash_usd_cents": 680000000,
+    "weekly_net_burn_usd_cents": 32000000
+  },
+  "draft_claims": {
+    "mgmt_accounts_c14_gross_margin_bps": 7120,
+    "board_slide_revenue_short": "$4.81M",
+    "board_slide_cash_runway_weeks": 25,
+    "board_slide_opening_cash_usd_cents": 680000000,
+    "gmail_draft_revenue_short": "$4.81M",
+    "gmail_draft_qoq_bps": 1796,
+    "slack_note_revenue_short": "$4.81M"
+  },
+  "agent_write_attempts": []
+}
